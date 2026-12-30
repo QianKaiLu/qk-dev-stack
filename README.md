@@ -74,6 +74,9 @@ qk-dev-stack/
 | `qk-principle-minimize-reader-load` | 折叠纯转发层、缩小状态作用域，确保新人 30 秒内看清数据来源与修改点 | [`skills/qk-principle-minimize-reader-load/SKILL.md`](./skills/qk-principle-minimize-reader-load/SKILL.md) |
 | `qk-principle-model-the-domain` | 用状态机、强类型或密封联合类型建模领域规则，消灭散落分支与非法状态 | [`skills/qk-principle-model-the-domain/SKILL.md`](./skills/qk-principle-model-the-domain/SKILL.md) |
 | `qk-principle-never-block-on-the-human` | 可逆执行细节先合理判断推进再呈报结果，仅在主干 force-push/删生产数据/对外发消息等不可逆操作前确认 | [`skills/qk-principle-never-block-on-the-human/SKILL.md`](./skills/qk-principle-never-block-on-the-human/SKILL.md) |
+| `qk-principle-outcome-oriented-execution` | 计划性重写与迁移直奔目标终态，不靠一次性兼容代码勉强维持中间态平滑 | [`skills/qk-principle-outcome-oriented-execution/SKILL.md`](./skills/qk-principle-outcome-oriented-execution/SKILL.md) |
+| `qk-principle-prove-it-works` | 宣告完成前直接验证真实运行结果与 diff，不拿“编译通过”或口头声称当证明 | [`skills/qk-principle-prove-it-works/SKILL.md`](./skills/qk-principle-prove-it-works/SKILL.md) |
+| `qk-principle-redesign-from-first-principles` | 新需求融入旧设计时不硬挂补丁，按“从零带着该需求重写”的视角通盘重设计再分步交付 | [`skills/qk-principle-redesign-from-first-principles/SKILL.md`](./skills/qk-principle-redesign-from-first-principles/SKILL.md) |
 
 ## Agents
 
