@@ -77,6 +77,9 @@ qk-dev-stack/
 | `qk-principle-outcome-oriented-execution` | 计划性重写与迁移直奔目标终态，不靠一次性兼容代码勉强维持中间态平滑 | [`skills/qk-principle-outcome-oriented-execution/SKILL.md`](./skills/qk-principle-outcome-oriented-execution/SKILL.md) |
 | `qk-principle-prove-it-works` | 宣告完成前直接验证真实运行结果与 diff，不拿“编译通过”或口头声称当证明 | [`skills/qk-principle-prove-it-works/SKILL.md`](./skills/qk-principle-prove-it-works/SKILL.md) |
 | `qk-principle-redesign-from-first-principles` | 新需求融入旧设计时不硬挂补丁，按“从零带着该需求重写”的视角通盘重设计再分步交付 | [`skills/qk-principle-redesign-from-first-principles/SKILL.md`](./skills/qk-principle-redesign-from-first-principles/SKILL.md) |
+| `qk-principle-separate-before-serializing-shared-state` | 并发写同一目标时默认先隔离各自路径、读时合并，仅在共享写是刚性不变量时才结构化串行 | [`skills/qk-principle-separate-before-serializing-shared-state/SKILL.md`](./skills/qk-principle-separate-before-serializing-shared-state/SKILL.md) |
+| `qk-principle-sequence-verifiable-units` | 把多步修改与提交拆成逐个可验证的小单元，验证通过再推进，交付顺序本身自证 | [`skills/qk-principle-sequence-verifiable-units/SKILL.md`](./skills/qk-principle-sequence-verifiable-units/SKILL.md) |
+| `qk-principle-subtract-before-you-add` | 先清死代码、多余校验和空壳引用再加新功能，按真实用法设计，不臆测堆复杂度 | [`skills/qk-principle-subtract-before-you-add/SKILL.md`](./skills/qk-principle-subtract-before-you-add/SKILL.md) |
 
 ## Agents
 
