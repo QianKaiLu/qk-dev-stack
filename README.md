@@ -10,6 +10,10 @@ qk-dev-stack/
 │   └── plugin.json        # Cursor 插件清单
 ├── plugin.json            # 通用 Agent 插件清单
 ├── skills/                # 技能定义，每个技能一个目录，内含 SKILL.md
+│   ├── qk-architect/
+│   │   └── SKILL.md
+│   ├── qk-arena/
+│   │   └── SKILL.md
 │   ├── qk-bro/
 │   │   └── SKILL.md
 │   ├── qk-create-verification-skill/
@@ -43,6 +47,8 @@ qk-dev-stack/
 
 | 名称 | 说明 | 文件 |
 | --- | --- | --- |
+| `qk-architect` | 写代码前先勾勒两套设计形态（类型/签名/边界），按三条标尺择优并在实现期把关 | [`skills/qk-architect/SKILL.md`](./skills/qk-architect/SKILL.md) |
+| `qk-arena` | 并行派发 N 个独立候选子代理创作同一任务，交叉评审选底座并手工嫁接落选精华 | [`skills/qk-arena/SKILL.md`](./skills/qk-arena/SKILL.md) |
 | `qk-bro` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-bro/SKILL.md`](./skills/qk-bro/SKILL.md) |
 | `qk-create-verification-skill` | 调研当前仓库并生成可执行的项目本地验收 skill 与核心功能地图，实跑通过后交付 | [`skills/qk-create-verification-skill/SKILL.md`](./skills/qk-create-verification-skill/SKILL.md) |
 | `qk-explain-to-pm` | 把技术问题、限制或方案翻译成面向产品/运营的业务说明 | [`skills/qk-explain-to-pm/SKILL.md`](./skills/qk-explain-to-pm/SKILL.md) |
