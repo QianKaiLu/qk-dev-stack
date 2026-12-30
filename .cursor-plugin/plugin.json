@@ -1,0 +1,32 @@
+{
+  "name": "qk-dev-stack",
+  "displayName": "qk-dev-stack",
+  "version": "0.1.0",
+  "description": "个人开发工作流中使用的 skills、agents 与自动化工具集合。",
+  "author": {
+    "name": "qiankai"
+  },
+  "homepage": "https://github.com/QianKaiLu/qk-dev-stack",
+  "repository": "https://github.com/QianKaiLu/qk-dev-stack",
+  "license": "MIT",
+  "keywords": [
+    "qk-dev-stack",
+    "skills",
+    "agents",
+    "workflow",
+    "qk-unslop",
+    "qk-how",
+    "qk-why",
+    "qk-teach",
+    "qk-explain-to-pm",
+    "qk-swarm"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "workflow",
+    "skills",
+    "agents"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

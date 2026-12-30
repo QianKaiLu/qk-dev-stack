@@ -1,0 +1,43 @@
+# qk-dev-stack
+
+个人开发工作流中使用的 skills、agents 与自动化工具集合，目录结构参考 `pstack`。
+
+## 目录结构
+
+```text
+qk-dev-stack/
+├── .cursor-plugin/
+│   └── plugin.json        # Cursor 插件清单
+├── plugin.json            # 通用 Agent 插件清单
+├── skills/                # 技能定义，每个技能一个目录，内含 SKILL.md
+│   ├── qk-explain-to-pm/
+│   │   └── SKILL.md
+│   ├── qk-how/
+│   │   └── SKILL.md
+│   ├── qk-swarm/
+│   │   └── SKILL.md
+│   ├── qk-teach/
+│   │   └── SKILL.md
+│   ├── qk-unslop/
+│   │   └── SKILL.md
+│   └── qk-why/
+│       └── SKILL.md
+├── agents/                # 子代理定义（*.md）
+├── automations/           # 自动化流程与脚本模板
+└── docs/                  # 使用说明与规范文档
+```
+
+## Skills
+
+| 名称 | 说明 | 文件 |
+| --- | --- | --- |
+| `qk-explain-to-pm` | 把技术问题、限制或方案翻译成面向产品/运营的业务说明 | [`skills/qk-explain-to-pm/SKILL.md`](./skills/qk-explain-to-pm/SKILL.md) |
+| `qk-how` | 只读探索代码库，讲清模块架构、运行链路与归属分层 | [`skills/qk-how/SKILL.md`](./skills/qk-how/SKILL.md) |
+| `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
+| `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
+| `qk-unslop` | 消除文本中的 AI 味和多余内容 | [`skills/qk-unslop/SKILL.md`](./skills/qk-unslop/SKILL.md) |
+| `qk-why` | 基于提交、MR/PR 与文档记录，溯源设计动机、取舍与历史回归 | [`skills/qk-why/SKILL.md`](./skills/qk-why/SKILL.md) |
+
+## Agents
+
+待补充。
