@@ -68,6 +68,12 @@ qk-dev-stack/
 | `qk-principle-fix-root-causes` | 追溯并修复系统第一次出错的位置，不靠现场判空/重试/吞异常隐藏非法状态 | [`skills/qk-principle-fix-root-causes/SKILL.md`](./skills/qk-principle-fix-root-causes/SKILL.md) |
 | `qk-principle-foundational-thinking` | 写逻辑前先定核心数据结构、隔离并发共享状态、先铺服务全流程的脚手架 | [`skills/qk-principle-foundational-thinking/SKILL.md`](./skills/qk-principle-foundational-thinking/SKILL.md) |
 | `qk-principle-guard-the-context-window` | 把大输出和宽范围读取路由给子代理，主线程只留摘要，控制阶段体量 | [`skills/qk-principle-guard-the-context-window/SKILL.md`](./skills/qk-principle-guard-the-context-window/SKILL.md) |
+| `qk-principle-laziness-protocol` | 收口重复判断、最小化 diff，默认偏向删代码而非堆样板抽象 | [`skills/qk-principle-laziness-protocol/SKILL.md`](./skills/qk-principle-laziness-protocol/SKILL.md) |
+| `qk-principle-make-operations-idempotent` | 状态变更操作基于现状算差量、可识别崩溃残留，重试必收敛到同一终态 | [`skills/qk-principle-make-operations-idempotent/SKILL.md`](./skills/qk-principle-make-operations-idempotent/SKILL.md) |
+| `qk-principle-migrate-callers-then-delete-legacy-apis` | 内部重构在同一波改动迁完调用方并直接删旧 API，不留兼容层 | [`skills/qk-principle-migrate-callers-then-delete-legacy-apis/SKILL.md`](./skills/qk-principle-migrate-callers-then-delete-legacy-apis/SKILL.md) |
+| `qk-principle-minimize-reader-load` | 折叠纯转发层、缩小状态作用域，确保新人 30 秒内看清数据来源与修改点 | [`skills/qk-principle-minimize-reader-load/SKILL.md`](./skills/qk-principle-minimize-reader-load/SKILL.md) |
+| `qk-principle-model-the-domain` | 用状态机、强类型或密封联合类型建模领域规则，消灭散落分支与非法状态 | [`skills/qk-principle-model-the-domain/SKILL.md`](./skills/qk-principle-model-the-domain/SKILL.md) |
+| `qk-principle-never-block-on-the-human` | 可逆执行细节先合理判断推进再呈报结果，仅在主干 force-push/删生产数据/对外发消息等不可逆操作前确认 | [`skills/qk-principle-never-block-on-the-human/SKILL.md`](./skills/qk-principle-never-block-on-the-human/SKILL.md) |
 
 ## Agents
 
