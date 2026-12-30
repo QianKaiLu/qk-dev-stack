@@ -80,6 +80,8 @@ qk-dev-stack/
 | `qk-principle-separate-before-serializing-shared-state` | 并发写同一目标时默认先隔离各自路径、读时合并，仅在共享写是刚性不变量时才结构化串行 | [`skills/qk-principle-separate-before-serializing-shared-state/SKILL.md`](./skills/qk-principle-separate-before-serializing-shared-state/SKILL.md) |
 | `qk-principle-sequence-verifiable-units` | 把多步修改与提交拆成逐个可验证的小单元，验证通过再推进，交付顺序本身自证 | [`skills/qk-principle-sequence-verifiable-units/SKILL.md`](./skills/qk-principle-sequence-verifiable-units/SKILL.md) |
 | `qk-principle-subtract-before-you-add` | 先清死代码、多余校验和空壳引用再加新功能，按真实用法设计，不臆测堆复杂度 | [`skills/qk-principle-subtract-before-you-add/SKILL.md`](./skills/qk-principle-subtract-before-you-add/SKILL.md) |
+| `qk-principle-test-behavior-not-implementation` | 只断言外部可观察行为，保证破坏行为必挂、重构内部实现不挂 | [`skills/qk-principle-test-behavior-not-implementation/SKILL.md`](./skills/qk-principle-test-behavior-not-implementation/SKILL.md) |
+| `qk-principle-type-system-discipline` | 用强类型封装业务语义、边界解析外部数据、编译期穷举变体，让非法状态无法表达 | [`skills/qk-principle-type-system-discipline/SKILL.md`](./skills/qk-principle-type-system-discipline/SKILL.md) |
 
 ## Agents
 
