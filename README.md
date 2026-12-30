@@ -14,8 +14,6 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-arena/
 │   │   └── SKILL.md
-│   ├── qk-bro/
-│   │   └── SKILL.md
 │   ├── qk-create-verification-skill/
 │   │   ├── SKILL.md
 │   │   └── references/
@@ -29,6 +27,8 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-principle-*/        # 独立工程原则技能
 │   ├── qk-project-docs/
+│   │   └── SKILL.md
+│   ├── qk-shuorenhua/
 │   │   └── SKILL.md
 │   ├── qk-swarm/
 │   │   └── SKILL.md
@@ -49,13 +49,13 @@ qk-dev-stack/
 | --- | --- | --- |
 | `qk-architect` | 写代码前先勾勒两套设计形态（类型/签名/边界），按三条标尺择优并在实现期把关 | [`skills/qk-architect/SKILL.md`](./skills/qk-architect/SKILL.md) |
 | `qk-arena` | 并行派发 N 个独立候选子代理创作同一任务，交叉评审选底座并手工嫁接落选精华 | [`skills/qk-arena/SKILL.md`](./skills/qk-arena/SKILL.md) |
-| `qk-bro` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-bro/SKILL.md`](./skills/qk-bro/SKILL.md) |
 | `qk-create-verification-skill` | 调研当前仓库并生成可执行的项目本地验收 skill 与核心功能地图，实跑通过后交付 | [`skills/qk-create-verification-skill/SKILL.md`](./skills/qk-create-verification-skill/SKILL.md) |
 | `qk-explain-to-pm` | 把技术问题、限制或方案翻译成面向产品/运营的业务说明 | [`skills/qk-explain-to-pm/SKILL.md`](./skills/qk-explain-to-pm/SKILL.md) |
 | `qk-how` | 只读探索代码库，讲清模块架构、运行链路与归属分层 | [`skills/qk-how/SKILL.md`](./skills/qk-how/SKILL.md) |
 | `qk-in-your-own-words` | 用自己的话复述对用户目标和核心问题的理解，用来对齐预期 | [`skills/qk-in-your-own-words/SKILL.md`](./skills/qk-in-your-own-words/SKILL.md) |
 | `qk-maintain-verification-skill` | 定期巡检并校准项目的本地验收 skill 与功能地图（并行读源码 + 实跑验证） | [`skills/qk-maintain-verification-skill/SKILL.md`](./skills/qk-maintain-verification-skill/SKILL.md) |
 | `qk-project-docs` | 初始化分层项目/需求文档模板，立好入口规范，并在开发结束后精简归档为长期技术参考 | [`skills/qk-project-docs/SKILL.md`](./skills/qk-project-docs/SKILL.md) |
+| `qk-shuorenhua` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-shuorenhua/SKILL.md`](./skills/qk-shuorenhua/SKILL.md) |
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
 | `qk-unslop` | 消除文本中的 AI 味和多余内容 | [`skills/qk-unslop/SKILL.md`](./skills/qk-unslop/SKILL.md) |
