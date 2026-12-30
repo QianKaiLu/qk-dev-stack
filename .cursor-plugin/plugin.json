@@ -24,7 +24,8 @@
     "qk-teach",
     "qk-explain-to-pm",
     "qk-project-docs",
-    "qk-swarm"
+    "qk-swarm",
+    "principles"
   ],
   "category": "developer-tools",
   "tags": [

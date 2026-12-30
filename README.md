@@ -23,6 +23,7 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-maintain-verification-skill/
 │   │   └── SKILL.md
+│   ├── qk-principle-*/        # 独立工程原则技能
 │   ├── qk-project-docs/
 │   │   └── SKILL.md
 │   ├── qk-swarm/
@@ -53,6 +54,15 @@ qk-dev-stack/
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
 | `qk-unslop` | 消除文本中的 AI 味和多余内容 | [`skills/qk-unslop/SKILL.md`](./skills/qk-unslop/SKILL.md) |
 | `qk-why` | 基于提交、MR/PR 与文档记录，溯源设计动机、取舍与历史回归 | [`skills/qk-why/SKILL.md`](./skills/qk-why/SKILL.md) |
+
+### 工程原则（Principles）
+
+| 名称 | 说明 | 文件 |
+| --- | --- | --- |
+| `qk-principle-attack-the-premise` | 同一前提连败两次以上时停手，先写下并证伪前提再修 | [`skills/qk-principle-attack-the-premise/SKILL.md`](./skills/qk-principle-attack-the-premise/SKILL.md) |
+| `qk-principle-boundary-discipline` | 校验收口在系统边界，内部信任领域类型，业务逻辑写纯函数 | [`skills/qk-principle-boundary-discipline/SKILL.md`](./skills/qk-principle-boundary-discipline/SKILL.md) |
+| `qk-principle-build-the-lever` | 非平凡任务先写最小确定性工具去执行或证明，不纯手工硬干 | [`skills/qk-principle-build-the-lever/SKILL.md`](./skills/qk-principle-build-the-lever/SKILL.md) |
+| `qk-principle-encode-lessons-in-structure` | 同一纠偏出现第二遍时固化为硬约束（lint/类型/脚本），不堆警告文字 | [`skills/qk-principle-encode-lessons-in-structure/SKILL.md`](./skills/qk-principle-encode-lessons-in-structure/SKILL.md) |
 
 ## Agents
 
