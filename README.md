@@ -14,6 +14,8 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-how/
 │   │   └── SKILL.md
+│   ├── qk-project-docs/
+│   │   └── SKILL.md
 │   ├── qk-swarm/
 │   │   └── SKILL.md
 │   ├── qk-teach/
@@ -33,6 +35,7 @@ qk-dev-stack/
 | --- | --- | --- |
 | `qk-explain-to-pm` | 把技术问题、限制或方案翻译成面向产品/运营的业务说明 | [`skills/qk-explain-to-pm/SKILL.md`](./skills/qk-explain-to-pm/SKILL.md) |
 | `qk-how` | 只读探索代码库，讲清模块架构、运行链路与归属分层 | [`skills/qk-how/SKILL.md`](./skills/qk-how/SKILL.md) |
+| `qk-project-docs` | 初始化分层项目/需求文档模板，立好入口规范，并在开发结束后精简归档为长期技术参考 | [`skills/qk-project-docs/SKILL.md`](./skills/qk-project-docs/SKILL.md) |
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
 | `qk-unslop` | 消除文本中的 AI 味和多余内容 | [`skills/qk-unslop/SKILL.md`](./skills/qk-unslop/SKILL.md) |
