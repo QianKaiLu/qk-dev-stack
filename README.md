@@ -63,6 +63,11 @@ qk-dev-stack/
 | `qk-principle-boundary-discipline` | 校验收口在系统边界，内部信任领域类型，业务逻辑写纯函数 | [`skills/qk-principle-boundary-discipline/SKILL.md`](./skills/qk-principle-boundary-discipline/SKILL.md) |
 | `qk-principle-build-the-lever` | 非平凡任务先写最小确定性工具去执行或证明，不纯手工硬干 | [`skills/qk-principle-build-the-lever/SKILL.md`](./skills/qk-principle-build-the-lever/SKILL.md) |
 | `qk-principle-encode-lessons-in-structure` | 同一纠偏出现第二遍时固化为硬约束（lint/类型/脚本），不堆警告文字 | [`skills/qk-principle-encode-lessons-in-structure/SKILL.md`](./skills/qk-principle-encode-lessons-in-structure/SKILL.md) |
+| `qk-principle-exhaust-the-design-space` | 无先例的新交互或架构决策先给 2～3 个竞争方案横向对比，讨论后再进原型或编码 | [`skills/qk-principle-exhaust-the-design-space/SKILL.md`](./skills/qk-principle-exhaust-the-design-space/SKILL.md) |
+| `qk-principle-experience-first` | 实现省事与使用体验冲突时选体验，少而精，覆盖终端用户、调用方与维护者 | [`skills/qk-principle-experience-first/SKILL.md`](./skills/qk-principle-experience-first/SKILL.md) |
+| `qk-principle-fix-root-causes` | 追溯并修复系统第一次出错的位置，不靠现场判空/重试/吞异常隐藏非法状态 | [`skills/qk-principle-fix-root-causes/SKILL.md`](./skills/qk-principle-fix-root-causes/SKILL.md) |
+| `qk-principle-foundational-thinking` | 写逻辑前先定核心数据结构、隔离并发共享状态、先铺服务全流程的脚手架 | [`skills/qk-principle-foundational-thinking/SKILL.md`](./skills/qk-principle-foundational-thinking/SKILL.md) |
+| `qk-principle-guard-the-context-window` | 把大输出和宽范围读取路由给子代理，主线程只留摘要，控制阶段体量 | [`skills/qk-principle-guard-the-context-window/SKILL.md`](./skills/qk-principle-guard-the-context-window/SKILL.md) |
 
 ## Agents
 
