@@ -56,6 +56,8 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-teach/
 │   │   └── SKILL.md
+│   ├── qk-technical-writing/
+│   │   └── SKILL.md
 │   ├── qk-unslop/
 │   │   └── SKILL.md
 │   ├── qk-what-experts-would-do/
@@ -94,6 +96,7 @@ qk-dev-stack/
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
 | `qk-tdd` | 务实版“先红后绿”修 bug 回归工作流，能廉价测则先跑红再修绿，不切实际时绝不硬造烂测试 | [`skills/qk-tdd/SKILL.md`](./skills/qk-tdd/SKILL.md) |
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
+| `qk-technical-writing` | 面向 README、RFC、接入指南与 MR/PR 描述的技术写作规范（Diátaxis 四分法 + 条件前置 + 1 分钟 MR 简报） | [`skills/qk-technical-writing/SKILL.md`](./skills/qk-technical-writing/SKILL.md) |
 | `qk-unslop` | 消除文本中的 AI 味和多余内容 | [`skills/qk-unslop/SKILL.md`](./skills/qk-unslop/SKILL.md) |
 | `qk-what-experts-would-do` | 用领域顶级专家视角把任务挖深（一手材料、专业方法、客观证明）并重写 prompt | [`skills/qk-what-experts-would-do/SKILL.md`](./skills/qk-what-experts-would-do/SKILL.md) |
 | `qk-what-experts-would-say` | 将大白话描述或代码映射到 5～8 个高杠杆专业术语与邻近领域同构解法，并重写需求表述 | [`skills/qk-what-experts-would-say/SKILL.md`](./skills/qk-what-experts-would-say/SKILL.md) |
