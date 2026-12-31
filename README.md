@@ -71,7 +71,7 @@ qk-dev-stack/
 | `qk-in-your-own-words` | 用自己的话复述对用户目标和核心问题的理解，用来对齐预期 | [`skills/qk-in-your-own-words/SKILL.md`](./skills/qk-in-your-own-words/SKILL.md) |
 | `qk-maintain-verification-skill` | 定期巡检并校准项目的本地验收 skill 与功能地图（并行读源码 + 实跑验证） | [`skills/qk-maintain-verification-skill/SKILL.md`](./skills/qk-maintain-verification-skill/SKILL.md) |
 | `qk-project-docs` | 初始化分层项目/需求文档模板，立好入口规范，并在开发结束后精简归档为长期技术参考 | [`skills/qk-project-docs/SKILL.md`](./skills/qk-project-docs/SKILL.md) |
-| `qk-show-me-your-work` | 为长程或无人值守任务维护只追加 TSV 决策轨迹，交差前做实录核对与独立抽检 | [`skills/qk-show-me-your-work/SKILL.md`](./skills/qk-show-me-your-work/SKILL.md) |
+| `qk-show-me-your-work` | 为长程或无人值守任务维护只追加的中文 TSV 决策轨迹日志 | [`skills/qk-show-me-your-work/SKILL.md`](./skills/qk-show-me-your-work/SKILL.md) |
 | `qk-shuorenhua` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-shuorenhua/SKILL.md`](./skills/qk-shuorenhua/SKILL.md) |
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
