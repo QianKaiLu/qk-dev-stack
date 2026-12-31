@@ -1,10 +1,10 @@
 ---
-name: qk-reframe
-description: 从你的代码、文档或大白话描述出发，讲清它对应的专业术语与邻近学科同构解法，点出遗漏维度，并用精准术语重写原始描述。适用于 /qk-reframe、“这个在专业领域叫什么”、“帮我用专业术语重构需求”。
+name: qk-what-experts-would-say
+description: 从你的代码、文档或大白话描述出发，讲清它对应的专业术语与邻近学科同构解法，点出遗漏维度，并用精准术语重写原始描述。适用于 /qk-what-experts-would-say、“专家会怎么说”、“这个在专业领域叫什么”。
 disable-model-invocation: true
 ---
 
-# qk-reframe
+# qk-what-experts-would-say
 
 基于用户的真实文件、代码或原始描述（不要从二手摘要出发），教用户说出他们正在构建的东西在专业领域里的准确叫法，并用这批术语重写描述。
 

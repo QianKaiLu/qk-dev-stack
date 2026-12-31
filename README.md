@@ -44,8 +44,6 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-reflect/
 │   │   └── SKILL.md
-│   ├── qk-reframe/
-│   │   └── SKILL.md
 │   ├── qk-show-me-your-work/
 │   │   ├── SKILL.md
 │   │   ├── references/
@@ -59,6 +57,8 @@ qk-dev-stack/
 │   ├── qk-unslop/
 │   │   └── SKILL.md
 │   ├── qk-what-experts-would-do/
+│   │   └── SKILL.md
+│   ├── qk-what-experts-would-say/
 │   │   └── SKILL.md
 │   └── qk-why/
 │       └── SKILL.md
@@ -87,13 +87,13 @@ qk-dev-stack/
 | `qk-project-docs` | 初始化分层项目/需求文档模板，立好入口规范，并在开发结束后精简归档为长期技术参考 | [`skills/qk-project-docs/SKILL.md`](./skills/qk-project-docs/SKILL.md) |
 | `qk-recall` | 结合近期会话记录与本地 git/文档/MR 实时状态重建工作上下文，输出一屏可接手简报 | [`skills/qk-recall/SKILL.md`](./skills/qk-recall/SKILL.md) |
 | `qk-reflect` | 复盘当前对话提炼长期教训，严格过滤后路由为已有 skill 的修改提案（批准后再改） | [`skills/qk-reflect/SKILL.md`](./skills/qk-reflect/SKILL.md) |
-| `qk-reframe` | 将大白话描述或代码映射到 5～8 个高杠杆专业术语与邻近领域同构解法，并重写需求表述 | [`skills/qk-reframe/SKILL.md`](./skills/qk-reframe/SKILL.md) |
 | `qk-show-me-your-work` | 为长程或无人值守任务维护只追加的中文 TSV 决策轨迹日志 | [`skills/qk-show-me-your-work/SKILL.md`](./skills/qk-show-me-your-work/SKILL.md) |
 | `qk-shuorenhua` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-shuorenhua/SKILL.md`](./skills/qk-shuorenhua/SKILL.md) |
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
 | `qk-unslop` | 消除文本中的 AI 味和多余内容 | [`skills/qk-unslop/SKILL.md`](./skills/qk-unslop/SKILL.md) |
 | `qk-what-experts-would-do` | 用领域顶级专家视角把任务挖深（一手材料、专业方法、客观证明）并重写 prompt | [`skills/qk-what-experts-would-do/SKILL.md`](./skills/qk-what-experts-would-do/SKILL.md) |
+| `qk-what-experts-would-say` | 将大白话描述或代码映射到 5～8 个高杠杆专业术语与邻近领域同构解法，并重写需求表述 | [`skills/qk-what-experts-would-say/SKILL.md`](./skills/qk-what-experts-would-say/SKILL.md) |
 | `qk-why` | 基于提交、MR/PR 与文档记录，溯源设计动机、取舍与历史回归 | [`skills/qk-why/SKILL.md`](./skills/qk-why/SKILL.md) |
 
 ### 工程原则（Principles）
