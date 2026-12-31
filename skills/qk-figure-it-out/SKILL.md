@@ -41,7 +41,7 @@ disable-model-invocation: true
 
 ## 4. 边做边留审计轨迹（Audit trail）
 
-每落地一个单元就随手记一行决策与验证轨迹，不要攒到最后补写回忆录。优先写入当前项目的文档体系（`qk-project-docs` 的 `21-dev-progress.md` / `22-decisions.md`）；若未启用项目文档，在工作目录维护一份精简的决策与验证日志，让审阅者能对照轨迹和 diff 核实全过程。
+通过 `qk-show-me-your-work` 边做边记决策与验证轨迹，每落地一个单元记一行，不要攒到最后补写回忆录。大任务通常值得把轨迹随改动提交，让审阅者对照轨迹与 diff 建立信任；若当前项目启用了 `qk-project-docs`，核心阶段结论同步沉淀到 `21-dev-progress.md` / `22-decisions.md`。
 
 ## 5. 总验与固化教训（Verify and hand back）
 
