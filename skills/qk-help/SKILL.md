@@ -45,6 +45,7 @@ disable-model-invocation: true
 | 审计并瘦身膨胀的 `AGENTS.md` / `CLAUDE.md` / rules，压低常驻上下文 | [`/qk-no-prose`](../qk-no-prose/SKILL.md) |
 | 复盘当前对话，提炼长期教训并给出已有 skill 的修改提案 | [`/qk-reflect`](../qk-reflect/SKILL.md) |
 | 从近期对话与少量问答中提炼或刷新专属个人 `*-mode` skill | [`/qk-automate-me`](../qk-automate-me/SKILL.md) |
+| 本机挂载 `qk-dev-stack`、可选配模型预算，以及新项目文档/验收初始化体检 | [`/qk-setup`](../qk-setup/SKILL.md) |
 | 查找 `qk-dev-stack` 中的 skill 与用法 | `/qk-help` |
 
 ## 易混 Skill 区分
