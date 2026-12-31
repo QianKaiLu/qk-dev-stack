@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Append a well-formed row to a qk-show-me-your-work decision log (TSV).
-# Usage: log.sh <logfile> <phase> <decision> <why> <evidence> <result>
+# 向 qk-show-me-your-work 决策轨迹日志（TSV）追加规范的一行。
+# 用法：log.sh <logfile> <阶段> <决策> <原因> <证据> <结果>
 set -euo pipefail
 
 if [ "$#" -ne 6 ]; then
-	printf 'usage: log.sh <logfile> <phase> <decision> <why> <evidence> <result>\n' >&2
+	printf 'usage: log.sh <logfile> <阶段> <决策> <原因> <证据> <结果>\n' >&2
 	exit 1
 fi
 
@@ -17,10 +17,10 @@ if [ -n "$logdir" ] && [ "$logdir" != "." ] && [ ! -d "$logdir" ]; then
 fi
 
 if [ ! -s "$logfile" ]; then
-	printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' >> "$logfile"
+	printf '时间\t阶段\t决策\t原因\t证据\t结果\n' >> "$logfile"
 fi
 
-ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+ts="$(date +%Y-%m-%dT%H:%M:%S%z)"
 
 clean() {
 	local v

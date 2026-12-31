@@ -14,12 +14,12 @@ disable-model-invocation: true
 
 可复制 [`references/decision-log-template.tsv`](references/decision-log-template.tsv) 作为表头，固定 6 列：
 
-- **ts**：ISO8601 UTC 时间戳。
-- **phase**：所属阶段或工作流。
-- **decision**：做了什么决定或动作，一行讲清。
-- **why**：大白话原因；若是某条原则驱动，直接说出具体道理，不只贴术语标签。
-- **evidence**：可核查的指针——commit SHA、MR/PR 编号、`file:line`，或产物、日志、截图路径，绝不写段落。
-- **result**：结果或验收判据状态，如 `tests green`、`reverted`、`pixel-diff 0`、`INCONCLUSIVE`、`open`。
+- **时间**：ISO8601 时间戳（含本地时区）。
+- **阶段**：所属阶段或工作流。
+- **决策**：做了什么决定或动作，一行讲清。
+- **原因**：大白话原因；若是某条原则驱动，直接说出具体道理，不只贴术语标签。
+- **证据**：可核查的指针——commit SHA、MR/PR 编号、`file:line`，或产物、日志、截图路径，绝不写段落。
+- **结果**：结果或验收判据状态，如 `tests green`、`已回滚`、`pixel-diff 0`、`INCONCLUSIVE`、`待定`。
 
 ## 记录方式
 
@@ -28,13 +28,13 @@ disable-model-invocation: true
 优先使用附带脚本追加记录：
 
 ```bash
-scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>
+scripts/log.sh <logfile> <阶段> <决策> <原因> <证据> <结果>
 ```
 
-脚本会自动补表头、打 UTC 时间戳、清除多余制表符与换行，并对 `=`、`+`、`-`、`@` 开头的单元格加单引号转义（防表格软件公式注入）。
+脚本会自动补中文表头、打带时区的时间戳、清除多余制表符与换行，并对 `=`、`+`、`-`、`@` 开头的单元格加单引号转义（防表格软件公式注入）。
 
 - **只记决策点与检查点，不记流水账**：记录选定的分支、带验证结果的完成单元、改向或回滚及其触发原因、暴露的阻塞、修复的门禁；循环任务每轮记一行，跳过显而易见的琐碎操作。
-- **跨会话接力标记**：一次连续会话（含后续轮次）算一次 run；接手、换代理或新开会话算新 run。向已有日志追加时，新 run 第一行（或别的 run 插入 `start` 行后的第一行）使用 `phase = start`，注明前一段非本 run 写入的时间范围，并在 `evidence` 中标出本 run 标识。`start` 不作他用。
+- **跨会话接力标记**：一次连续会话（含后续轮次）算一次 run；接手、换代理或新开会话算新 run。向已有日志追加时，新 run 第一行（或别的 run 插入 `start` 行后的第一行）使用 `阶段 = start`，注明前一段非本 run 写入的时间范围，并在 `证据` 列标出本 run 标识。`start` 不作他用。
 
 ## 存放位置
 
