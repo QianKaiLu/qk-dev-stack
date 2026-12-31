@@ -35,6 +35,10 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-maintain-verification-skill/
 │   │   └── SKILL.md
+│   ├── qk-mode/
+│   │   ├── SKILL.md
+│   │   ├── worker.md
+│   │   └── playbooks/
 │   ├── qk-no-prose/
 │   │   └── SKILL.md
 │   ├── qk-principle-*/        # 独立工程原则技能
@@ -90,6 +94,7 @@ qk-dev-stack/
 | `qk-how` | 只读探索代码库，讲清模块架构、运行链路与归属分层 | [`skills/qk-how/SKILL.md`](./skills/qk-how/SKILL.md) |
 | `qk-in-your-own-words` | 用自己的话复述对用户目标和核心问题的理解，用来对齐预期 | [`skills/qk-in-your-own-words/SKILL.md`](./skills/qk-in-your-own-words/SKILL.md) |
 | `qk-maintain-verification-skill` | 定期巡检并校准项目的本地验收 skill 与功能地图（并行读源码 + 实跑验证） | [`skills/qk-maintain-verification-skill/SKILL.md`](./skills/qk-maintain-verification-skill/SKILL.md) |
+| `qk-mode` | 个人研发总控模式：按任务路由 12 个精选 playbook、按需加载 23 条工程原则与全套 `qk-*` skill，附 `worker.md` 子代理规范 | [`skills/qk-mode/SKILL.md`](./skills/qk-mode/SKILL.md) |
 | `qk-no-prose` | 审计并瘦身 `AGENTS.md`/`CLAUDE.md`/rules 等面向 AI 的散文说明，删废话、能编码的转硬约束并压低常驻上下文体积 | [`skills/qk-no-prose/SKILL.md`](./skills/qk-no-prose/SKILL.md) |
 | `qk-project-docs` | 初始化分层项目/需求文档模板，立好入口规范，并在开发结束后精简归档为长期技术参考 | [`skills/qk-project-docs/SKILL.md`](./skills/qk-project-docs/SKILL.md) |
 | `qk-recall` | 结合近期会话记录与本地 git/文档/MR 实时状态重建工作上下文，输出一屏可接手简报 | [`skills/qk-recall/SKILL.md`](./skills/qk-recall/SKILL.md) |
