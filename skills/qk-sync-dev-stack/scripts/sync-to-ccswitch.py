@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 qk-dev-stack/skills/* 增量幂等同步到本机 CC Switch（~/.cc-switch/skills 与 cc-switch.db）。"""
+"""将 qk-dev-stack/skills/* 增量幂等同步到本机 CC Switch，并按数据库开关同步软链到各工具目录。"""
 
 import argparse
 import hashlib
@@ -21,6 +21,16 @@ CC_ROOT = pathlib.Path.home() / ".cc-switch"
 DST_ROOT = CC_ROOT / "skills"
 DB_PATH = CC_ROOT / "cc-switch.db"
 MANIFEST_PATH = CC_ROOT / ".qk-dev-stack-managed.json"
+
+# CC Switch 数据库开关列与对应本机工具 skills 目录的映射
+TOOL_TARGETS: list[tuple[str, pathlib.Path, bool]] = [
+    # (db_column, target_dir, supports_disable_model_invocation)
+    ("enabled_claude", pathlib.Path.home() / ".claude" / "skills", True),
+    ("enabled_dsh", pathlib.Path.home() / ".dsh" / "skills", True),
+    ("enabled_agy", pathlib.Path.home() / ".gemini" / "config" / "skills", False),
+    ("enabled_codex", pathlib.Path.home() / ".codex" / "skills", False),
+    ("enabled_gemini", pathlib.Path.home() / ".gemini" / "skills", False),
+]
 
 
 def parse_frontmatter(md_path: pathlib.Path) -> tuple[str, str]:
@@ -49,6 +59,20 @@ def dir_hash(d: pathlib.Path) -> str:
             h.update(p.read_bytes())
             h.update(b"\0")
     return h.hexdigest()
+
+
+def default_enables(directory: str) -> dict[str, int]:
+    """默认启用策略：支持 disable-model-invocation 的工具全开；其他工具仅开非 principle skill。"""
+    is_principle = directory.startswith("qk-principle-")
+    result: dict[str, int] = {}
+    for col, target_dir, supports_dmi in TOOL_TARGETS:
+        if not target_dir.is_dir():
+            result[col] = 0
+        elif supports_dmi:
+            result[col] = 1
+        else:
+            result[col] = 0 if is_principle else 1
+    return result
 
 
 def git_pull_ff(repo: pathlib.Path, dry_run: bool) -> None:
@@ -80,11 +104,42 @@ def git_pull_ff(repo: pathlib.Path, dry_run: bool) -> None:
         print(f"[git] {out}")
 
 
+def sync_symlink(src: pathlib.Path, dst: pathlib.Path, should_exist: bool, dry_run: bool) -> str:
+    if should_exist:
+        if dst.is_symlink():
+            if dst.resolve() == src.resolve():
+                return "ok"
+            # 指向别处，跳过不覆盖
+            return "conflict"
+        if dst.exists():
+            return "conflict"
+        if not dry_run:
+            dst.symlink_to(src)
+        return "linked"
+    else:
+        if dst.is_symlink():
+            try:
+                target = pathlib.Path(os.readlink(dst))
+                if target == src or target.resolve() == src.resolve():
+                    if not dry_run:
+                        dst.unlink()
+                    return "unlinked"
+            except OSError:
+                pass
+        return "ok"
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="同步 qk-dev-stack skills 到本机 CC Switch")
+    parser = argparse.ArgumentParser(description="同步 qk-dev-stack skills 到本机 CC Switch 并同步工具软链")
     parser.add_argument("--repo", type=pathlib.Path, default=DEFAULT_REPO, help="qk-dev-stack 本地仓库路径")
     parser.add_argument("--no-pull", action="store_true", help="跳过 git pull，直接同步本地工作区")
-    parser.add_argument("--prune", action="store_true", help="清理上次由本仓库同步、现已从仓库删除的旧 skill")
+    parser.add_argument("--no-links", action="store_true", help="只同步到 ~/.cc-switch/skills 与 DB，不更新工具目录软链")
+    parser.add_argument(
+        "--apply-default-enables",
+        action="store_true",
+        help="将本仓库所有 skill 的工具开关重置为默认策略（Claude/dsh 全开，agy/codex/gemini 仅开非 principle）",
+    )
+    parser.add_argument("--prune", action="store_true", help="清理上次由本仓库同步、现已从仓库删除的旧 skill 及软链")
     parser.add_argument("--dry-run", action="store_true", help="仅预览变更，不写入磁盘或数据库")
     args = parser.parse_args()
 
@@ -121,6 +176,10 @@ def main() -> None:
     added: list[str] = []
     updated: list[str] = []
     unchanged: list[str] = []
+    enables_map: dict[str, dict[str, int]] = {}
+
+    tool_cols = [col for col, _, _ in TOOL_TARGETS]
+    select_cols = ", ".join(["content_hash", "name", "description"] + tool_cols)
 
     for src in skill_dirs:
         directory = src.name
@@ -130,12 +189,29 @@ def main() -> None:
         name, desc = parse_frontmatter(src / "SKILL.md")
 
         row = cur.execute(
-            "SELECT content_hash, name, description FROM skills WHERE id = ?",
+            f"SELECT {select_cols} FROM skills WHERE id = ?",
             (skill_id,),
         ).fetchone()
         dst_matches = dst.is_dir() and not dst.is_symlink() and dir_hash(dst) == src_hash
 
-        if row and row[0] == src_hash and row[1] == name and row[2] == desc and dst_matches:
+        defaults = default_enables(directory)
+        if row:
+            existing_enables = {col: int(row[3 + i]) for i, col in enumerate(tool_cols)}
+            target_enables = defaults if args.apply_default_enables else existing_enables
+        else:
+            target_enables = defaults
+        enables_map[directory] = target_enables
+
+        needs_content_sync = not (
+            row and row[0] == src_hash and row[1] == name and row[2] == desc and dst_matches
+        )
+        needs_enable_update = bool(
+            row and args.apply_default_enables and target_enables != {
+                col: int(row[3 + i]) for i, col in enumerate(tool_cols)
+            }
+        )
+
+        if not needs_content_sync and not needs_enable_update:
             unchanged.append(directory)
             continue
 
@@ -147,20 +223,23 @@ def main() -> None:
         if args.dry_run:
             continue
 
-        DST_ROOT.mkdir(parents=True, exist_ok=True)
-        if dst.is_symlink():
-            dst.unlink()
-        elif dst.exists():
-            shutil.rmtree(dst)
-        shutil.copytree(src, dst)
+        if needs_content_sync:
+            DST_ROOT.mkdir(parents=True, exist_ok=True)
+            if dst.is_symlink():
+                dst.unlink()
+            elif dst.exists():
+                shutil.rmtree(dst)
+            shutil.copytree(src, dst)
 
         if row:
-            cur.execute(
-                """UPDATE skills
-                   SET name = ?, description = ?, directory = ?, content_hash = ?, updated_at = ?
-                   WHERE id = ?""",
-                (name, desc, directory, src_hash, now, skill_id),
-            )
+            set_clauses = ["name = ?", "description = ?", "directory = ?", "content_hash = ?", "updated_at = ?"]
+            params: list[object] = [name, desc, directory, src_hash, now]
+            if args.apply_default_enables:
+                for col in tool_cols:
+                    set_clauses.append(f"{col} = ?")
+                    params.append(target_enables[col])
+            params.append(skill_id)
+            cur.execute(f"UPDATE skills SET {', '.join(set_clauses)} WHERE id = ?", params)
         else:
             cur.execute(
                 """INSERT INTO skills
@@ -169,11 +248,39 @@ def main() -> None:
                     installed_at, content_hash, updated_at,
                     enabled_hermes, enabled_grokbuild, enabled_mcode, enabled_agy, enabled_kimi, enabled_dsh)
                    VALUES (?, ?, ?, ?, NULL, NULL, 'main', NULL,
-                           0, 0, 0, 0,
+                           ?, ?, ?, 0,
                            ?, ?, ?,
-                           0, 0, 0, 0, 0, 0)""",
-                (skill_id, name, desc, directory, now, src_hash, now),
+                           0, 0, 0, ?, 0, ?)""",
+                (
+                    skill_id,
+                    name,
+                    desc,
+                    directory,
+                    target_enables["enabled_claude"],
+                    target_enables["enabled_codex"],
+                    target_enables["enabled_gemini"],
+                    now,
+                    src_hash,
+                    now,
+                    target_enables["enabled_agy"],
+                    target_enables["enabled_dsh"],
+                ),
             )
+
+    # 同步各工具目录软链
+    link_stats: dict[str, dict[str, int]] = {}
+    if not args.no_links:
+        for col, target_dir, _ in TOOL_TARGETS:
+            if not target_dir.is_dir():
+                continue
+            stats = {"linked": 0, "unlinked": 0, "conflict": 0}
+            for directory, emap in enables_map.items():
+                src = DST_ROOT / directory
+                dst = target_dir / directory
+                res = sync_symlink(src, dst, bool(emap[col]), args.dry_run)
+                if res in stats:
+                    stats[res] += 1
+            link_stats[str(target_dir)] = stats
 
     pruned: list[str] = []
     if args.prune and stale:
@@ -183,6 +290,9 @@ def main() -> None:
             pruned.append(directory)
             if args.dry_run:
                 continue
+            for _, target_dir, _ in TOOL_TARGETS:
+                if target_dir.is_dir():
+                    sync_symlink(dst, target_dir / directory, False, dry_run=False)
             if dst.is_symlink():
                 dst.unlink()
             elif dst.exists():
@@ -215,6 +325,8 @@ def main() -> None:
         print(f"{prefix}stale (未删除，加 --prune 清理): {', '.join(stale)}")
     if pruned:
         print(f"{prefix}pruned: {', '.join(pruned)}")
+    for tdir, st in link_stats.items():
+        print(f"{prefix}links {tdir}: linked={st['linked']} unlinked={st['unlinked']} conflict={st['conflict']}")
 
 
 if __name__ == "__main__":
