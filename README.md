@@ -61,6 +61,9 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-swarm/
 │   │   └── SKILL.md
+│   ├── qk-sync-dev-stack/
+│   │   ├── SKILL.md
+│   │   └── scripts/
 │   ├── qk-tdd/
 │   │   └── SKILL.md
 │   ├── qk-teach/
@@ -109,6 +112,7 @@ qk-dev-stack/
 | `qk-show-me-your-work` | 为长程或无人值守任务维护只追加的中文 TSV 决策轨迹日志 | [`skills/qk-show-me-your-work/SKILL.md`](./skills/qk-show-me-your-work/SKILL.md) |
 | `qk-shuorenhua` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-shuorenhua/SKILL.md`](./skills/qk-shuorenhua/SKILL.md) |
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
+| `qk-sync-dev-stack` | 拉取最新 `qk-dev-stack` 并增量同步全部 skill 到本机 CC Switch（重名覆盖、保留既有开关） | [`skills/qk-sync-dev-stack/SKILL.md`](./skills/qk-sync-dev-stack/SKILL.md) |
 | `qk-tdd` | 务实版“先红后绿”修 bug 回归工作流，能廉价测则先跑红再修绿，不切实际时绝不硬造烂测试 | [`skills/qk-tdd/SKILL.md`](./skills/qk-tdd/SKILL.md) |
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
 | `qk-technical-writing` | 面向 README、RFC、接入指南与 MR/PR 描述的技术写作规范（Diátaxis 四分法 + 条件前置 + 1 分钟 MR 简报） | [`skills/qk-technical-writing/SKILL.md`](./skills/qk-technical-writing/SKILL.md) |
