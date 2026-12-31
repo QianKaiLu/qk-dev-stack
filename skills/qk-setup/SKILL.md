@@ -10,16 +10,22 @@ disable-model-invocation: true
 
 ## 1. 本机工具挂载（经用户确认后执行）
 
-1. **检查本机目录现状**：探测本机常见全局 skill 目录（如 `~/.gemini/config/skills`、`~/.claude/skills`、`~/.agents/skills`、`~/.cursor/skills`），报告哪些已存在、是否已有同名冲突。
-2. **先让用户选目标目录**：明确列出待挂载的目标目录，未经确认不修改本机目录。
-3. **用幂等脚本软链**：优先使用附带脚本先做 `--dry-run` 预览，确认无误再执行实际软链：
-   ```bash
-   scripts/link-skills.sh --dry-run <目标目录>...
-   scripts/link-skills.sh <目标目录>...
-   # 卸载本仓软链：
-   scripts/link-skills.sh --unlink <目标目录>...
-   ```
-   脚本只管理指向本仓库 `skills/` 的软链，遇到非本仓来源的同名文件或目录时自动跳过并报冲突，绝不静默覆盖。
+1. **检查本机托管方式与目录现状**：先检查是否使用 CC Switch（存在 `~/.cc-switch/skills/`），并探测本机常见全局 skill 目录（如 `~/.gemini/config/skills`、`~/.claude/skills`、`~/.agents/skills`、`~/.cursor/skills`），报告现状与已有同名冲突。
+2. **若本机使用 CC Switch（优先走 CC Switch 托管）**：
+   - 不要绕过 CC Switch 直接向 `~/.claude/skills` 或 `~/.gemini/config/skills` 手动软链，避免界面失管或同步冲突。
+   - 优先将本仓库（`https://github.com/QianKaiLu/qk-dev-stack`）添加为 CC Switch 自定义仓库源安装到 `~/.cc-switch/skills/`，再按工具勾选分发。
+   - **按工具控制常驻上下文消耗**：Claude Code / Cursor 识别 `disable-model-invocation: true`（不占常驻系统提示词 token），可按需放开勾选；Antigravity（`~/.gemini/config/skills/`）等未实现该字段的工具会把挂载目录里全部 skill 的 `name + description` 注入每轮系统提示词，**只勾选高频核心 skill**，将 23 条 `qk-principle-*` 留在 `~/.cc-switch/skills/` 不分发——`qk-mode` 仍可沿真实路径 `../qk-principle-*/SKILL.md` 按需读取。
+   - 导入前核对 `~/.cc-switch/skills/` 下是否已有同名旧 skill，先处理冲突再启用；若通过 ZIP 方式拉取，检查 `scripts/*.sh` 的可执行位（`+x`）；本地改完仓库推送到 GitHub 后，记得在 CC Switch 刷新同步副本。
+3. **若未使用 CC Switch（或用户明确要求直接软链）**：
+   - 先让用户确认目标目录，未经确认不修改本机目录。
+   - 优先使用附带脚本先做 `--dry-run` 预览，确认无误再执行实际软链：
+     ```bash
+     scripts/link-skills.sh --dry-run <目标目录>...
+     scripts/link-skills.sh <目标目录>...
+     # 卸载本仓软链：
+     scripts/link-skills.sh --unlink <目标目录>...
+     ```
+     脚本只管理指向本仓库 `skills/` 的软链，遇到非本仓来源的同名文件或目录时自动跳过并报冲突，绝不静默覆盖。
 
 ## 2. 可选：模型与预算偏好
 
