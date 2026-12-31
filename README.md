@@ -40,6 +40,8 @@ qk-dev-stack/
 │   ├── qk-principle-*/        # 独立工程原则技能
 │   ├── qk-project-docs/
 │   │   └── SKILL.md
+│   ├── qk-recall/
+│   │   └── SKILL.md
 │   ├── qk-show-me-your-work/
 │   │   ├── SKILL.md
 │   │   ├── references/
@@ -77,6 +79,7 @@ qk-dev-stack/
 | `qk-maintain-verification-skill` | 定期巡检并校准项目的本地验收 skill 与功能地图（并行读源码 + 实跑验证） | [`skills/qk-maintain-verification-skill/SKILL.md`](./skills/qk-maintain-verification-skill/SKILL.md) |
 | `qk-no-prose` | 审计并瘦身 `AGENTS.md`/`CLAUDE.md`/rules 等面向 AI 的散文说明，删废话、能编码的转硬约束并压低常驻上下文体积 | [`skills/qk-no-prose/SKILL.md`](./skills/qk-no-prose/SKILL.md) |
 | `qk-project-docs` | 初始化分层项目/需求文档模板，立好入口规范，并在开发结束后精简归档为长期技术参考 | [`skills/qk-project-docs/SKILL.md`](./skills/qk-project-docs/SKILL.md) |
+| `qk-recall` | 结合近期会话记录与本地 git/文档/MR 实时状态重建工作上下文，输出一屏可接手简报 | [`skills/qk-recall/SKILL.md`](./skills/qk-recall/SKILL.md) |
 | `qk-show-me-your-work` | 为长程或无人值守任务维护只追加的中文 TSV 决策轨迹日志 | [`skills/qk-show-me-your-work/SKILL.md`](./skills/qk-show-me-your-work/SKILL.md) |
 | `qk-shuorenhua` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-shuorenhua/SKILL.md`](./skills/qk-shuorenhua/SKILL.md) |
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
