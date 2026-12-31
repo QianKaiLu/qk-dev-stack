@@ -1,10 +1,10 @@
 ---
-name: qk-think-like-expert
-description: 站在该领域顶级专家的视角把任务挖深（而不是做大），找出原始一手材料、专业方法与客观验收标准，并据此重写你的 prompt。适用于 /qk-think-like-expert、“把这个问题挖深一点”、“用专家视角重写这个任务”。
+name: qk-what-experts-would-do
+description: 站在该领域顶级专家的视角把任务挖深（而不是做大），找出原始一手材料、专业方法与客观验收标准，并据此重写你的 prompt。适用于 /qk-what-experts-would-do、“专家会怎么干”、“把这个问题挖深一点”。
 disable-model-invocation: true
 ---
 
-# qk-think-like-expert
+# qk-what-experts-would-do
 
 把这个任务挖得更深，而不是把范围做大。在重写用户的 prompt 之前，先做四件事：
 

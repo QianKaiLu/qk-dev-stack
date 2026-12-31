@@ -56,9 +56,9 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-teach/
 │   │   └── SKILL.md
-│   ├── qk-think-like-expert/
-│   │   └── SKILL.md
 │   ├── qk-unslop/
+│   │   └── SKILL.md
+│   ├── qk-what-experts-would-do/
 │   │   └── SKILL.md
 │   └── qk-why/
 │       └── SKILL.md
@@ -92,8 +92,8 @@ qk-dev-stack/
 | `qk-shuorenhua` | 用不带黑话的大白话把上一条回复重新讲一遍 | [`skills/qk-shuorenhua/SKILL.md`](./skills/qk-shuorenhua/SKILL.md) |
 | `qk-swarm` | 并行派发 N 个独立子代理执行切片覆盖或赛马探索，校验并汇总为单份报告 | [`skills/qk-swarm/SKILL.md`](./skills/qk-swarm/SKILL.md) |
 | `qk-teach` | 用渐进式图解和通俗语言讲透模块或改动（复杂问题可按需结合 `qk-how` / `qk-why`） | [`skills/qk-teach/SKILL.md`](./skills/qk-teach/SKILL.md) |
-| `qk-think-like-expert` | 用领域顶级专家视角把任务挖深（一手材料、专业方法、客观证明）并重写 prompt | [`skills/qk-think-like-expert/SKILL.md`](./skills/qk-think-like-expert/SKILL.md) |
 | `qk-unslop` | 消除文本中的 AI 味和多余内容 | [`skills/qk-unslop/SKILL.md`](./skills/qk-unslop/SKILL.md) |
+| `qk-what-experts-would-do` | 用领域顶级专家视角把任务挖深（一手材料、专业方法、客观证明）并重写 prompt | [`skills/qk-what-experts-would-do/SKILL.md`](./skills/qk-what-experts-would-do/SKILL.md) |
 | `qk-why` | 基于提交、MR/PR 与文档记录，溯源设计动机、取舍与历史回归 | [`skills/qk-why/SKILL.md`](./skills/qk-why/SKILL.md) |
 
 ### 工程原则（Principles）
