@@ -18,6 +18,8 @@ qk-dev-stack/
 │   │   └── SKILL.md
 │   ├── qk-blast-radius/
 │   │   └── SKILL.md
+│   ├── qk-correct/
+│   │   └── SKILL.md
 │   ├── qk-create-verification-skill/
 │   │   ├── SKILL.md
 │   │   └── references/
@@ -55,6 +57,7 @@ qk-dev-stack/
 | `qk-arena` | 并行派发 N 个独立候选子代理创作同一任务，交叉评审选底座并手工嫁接落选精华 | [`skills/qk-arena/SKILL.md`](./skills/qk-arena/SKILL.md) |
 | `qk-automate-me` | 从近期对话与少量结构化问答中提炼或增量刷新专属个人 `*-mode` skill | [`skills/qk-automate-me/SKILL.md`](./skills/qk-automate-me/SKILL.md) |
 | `qk-blast-radius` | 合前评估改动在 diff 之外的隐形影响面与核心安全前提，滤掉低价值噪音并标注证据档位 | [`skills/qk-blast-radius/SKILL.md`](./skills/qk-blast-radius/SKILL.md) |
+| `qk-correct` | 挖出仓库里 Agent 反复犯的同类错误，按“架构 > 类型 > lint/脚本 > 测试 > 文档”最高层级根治并用历史真错验真 | [`skills/qk-correct/SKILL.md`](./skills/qk-correct/SKILL.md) |
 | `qk-create-verification-skill` | 调研当前仓库并生成可执行的项目本地验收 skill 与核心功能地图，实跑通过后交付 | [`skills/qk-create-verification-skill/SKILL.md`](./skills/qk-create-verification-skill/SKILL.md) |
 | `qk-explain-to-pm` | 把技术问题、限制或方案翻译成面向产品/运营的业务说明 | [`skills/qk-explain-to-pm/SKILL.md`](./skills/qk-explain-to-pm/SKILL.md) |
 | `qk-how` | 只读探索代码库，讲清模块架构、运行链路与归属分层 | [`skills/qk-how/SKILL.md`](./skills/qk-how/SKILL.md) |
