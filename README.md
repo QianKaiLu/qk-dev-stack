@@ -25,6 +25,8 @@ qk-dev-stack/
 │   │   └── references/
 │   ├── qk-explain-to-pm/
 │   │   └── SKILL.md
+│   ├── qk-figure-it-out/
+│   │   └── SKILL.md
 │   ├── qk-how/
 │   │   └── SKILL.md
 │   ├── qk-in-your-own-words/
@@ -60,6 +62,7 @@ qk-dev-stack/
 | `qk-correct` | 挖出仓库里 Agent 反复犯的同类错误，按“架构 > 类型 > lint/脚本 > 测试 > 文档”最高层级根治并用历史真错验真 | [`skills/qk-correct/SKILL.md`](./skills/qk-correct/SKILL.md) |
 | `qk-create-verification-skill` | 调研当前仓库并生成可执行的项目本地验收 skill 与核心功能地图，实跑通过后交付 | [`skills/qk-create-verification-skill/SKILL.md`](./skills/qk-create-verification-skill/SKILL.md) |
 | `qk-explain-to-pm` | 把技术问题、限制或方案翻译成面向产品/运营的业务说明 | [`skills/qk-explain-to-pm/SKILL.md`](./skills/qk-explain-to-pm/SKILL.md) |
+| `qk-figure-it-out` | 面向无现成套路的开放式大任务，先设计分阶段工作流，按实验循环推进并留存可审计轨迹 | [`skills/qk-figure-it-out/SKILL.md`](./skills/qk-figure-it-out/SKILL.md) |
 | `qk-how` | 只读探索代码库，讲清模块架构、运行链路与归属分层 | [`skills/qk-how/SKILL.md`](./skills/qk-how/SKILL.md) |
 | `qk-in-your-own-words` | 用自己的话复述对用户目标和核心问题的理解，用来对齐预期 | [`skills/qk-in-your-own-words/SKILL.md`](./skills/qk-in-your-own-words/SKILL.md) |
 | `qk-maintain-verification-skill` | 定期巡检并校准项目的本地验收 skill 与功能地图（并行读源码 + 实跑验证） | [`skills/qk-maintain-verification-skill/SKILL.md`](./skills/qk-maintain-verification-skill/SKILL.md) |
